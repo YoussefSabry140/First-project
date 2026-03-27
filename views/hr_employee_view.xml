@@ -1,0 +1,51 @@
+<odoo>
+    <record id="hr_test_tree" model="ir.ui.view">
+        <field name="name">hr test tree</field>
+        <field name="model">custom.employee</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="employee_code"/>
+                <field name="birthday"/>
+                <field name="gender"/>
+                <field name="salary"/>
+                <field name="state"/>
+                <field name="section_id"/>
+            </tree>
+        </field>
+    </record>
+    <record id="hr_test_form" model="ir.ui.view">
+        <field name="name">hr test form</field>
+        <field name="model">custom.employee</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <header>
+                        <field name="state" widget="statusbar"/>
+                    </header>
+                    <group>
+                        <field name="name"/>
+                        <field name="employee_code"/>
+                        <field name="birthday"/>
+                        <field name="gender"/>
+                        <field name="salary"/>
+                        <field name="notes"/>
+                        <field name="state"/>
+                        <field name="section_id"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="hr_test_action" model="ir.actions.act_window">
+        <field name="name">hr test action</field>
+        <field name="res_model">custom.employee</field>
+    </record>
+
+    <menuitem
+            id="menu_item_one"
+            name="الموظفين"
+            parent="base_menu_root"
+            action="hr_test_action"
+    />
+</odoo>

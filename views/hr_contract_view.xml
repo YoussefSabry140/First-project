@@ -1,0 +1,48 @@
+<odoo>
+    <record id="hr_contract_tree" model="ir.ui.view">
+        <field name="name">hr contract tree</field>
+        <field name="model">employee.salary</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="employee_id"/>
+                <field name="start_date"/>
+                <field name="end_date"/>
+                <field name="salary"/>
+                <field name="state"/>
+                <field name="notes"/>
+            </tree>
+        </field>
+    </record>
+    <record id="hr_contract_form" model="ir.ui.view">
+        <field name="name">hr test contract</field>
+        <field name="model">employee.salary</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                     <header>
+                        <field name="state" widget="statusbar"/>
+                    </header>
+                    <group>
+                        <field name="employee_id"/>
+                        <field name="start_date"/>
+                        <field name="end_date"/>
+                        <field name="salary"/>
+                        <field name="state"/>
+                        <field name="notes"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="hr_contract_action" model="ir.actions.act_window">
+        <field name="name">hr contract action</field>
+        <field name="res_model">employee.salary</field>
+    </record>
+
+    <menuitem
+            id="menu_contract_one"
+            name="المرتبات"
+            parent="base_menu_root"
+            action="hr_contract_action"
+    />
+</odoo>

@@ -1,0 +1,13 @@
+<odoo>
+    <menuitem
+        id="base_menu_root"
+        name="الموارد البشريه"
+    />
+
+    <menuitem
+        id="menu_item_list"
+        name="الاقسام"
+        parent="base_menu_root"
+    />
+
+</odoo>

@@ -1,0 +1,13 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+
+custom_employee_user,access_custom_employee,model_custom_employee,hr_app.group_hr_user,1,0,0,0
+custom_employee_manager,access_custom_employee,model_custom_employee,hr_app.group_hr_manager,1,1,1,1
+
+employee_salary_user,access_employee_salary,model_employee_salary,hr_app.group_hr_user,1,0,0,0
+employee_salary_manager,access_employee_salary,model_employee_salary,hr_app.group_hr_manager,1,1,1,1
+
+manager_department_user,access_manager_department,model_manager_department,hr_app.group_hr_user,1,0,0,0
+manager_department,access_manager_department,model_manager_department,hr_app.group_hr_manager,1,1,1,1
+
+department_user,access_department,model_department,hr_app.group_hr_user,1,0,0,0
+department_manager,access_department,model_department,hr_app.group_hr_manager,1,1,1,1

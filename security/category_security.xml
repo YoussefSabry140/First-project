@@ -1,0 +1,30 @@
+<odoo>
+    <record id="module_category_hr_custom" model="ir.module.category">
+        <field name="name">HR Custom</field>
+    </record>
+
+
+    <record id="group_hr_user" model="res.groups">
+        <field name="name">Employee موظف</field>
+        <field name="category_id" ref="hr_app.module_category_hr_custom"/>
+    </record>
+
+
+    <record id="group_hr_manager" model="res.groups">
+        <field name="name">Manager مدير</field>
+        <field name="category_id" ref="hr_app.module_category_hr_custom"/>
+        <field name="implied_ids" eval="[(4, ref('hr_app.group_hr_user'))]"/>
+    </record>
+
+
+    <record id="hr_employee_rule_manager" model="ir.rule">
+        <field name="name">HR Manager Rule</field>
+        <field name="model_id" ref="model_custom_employee"/>
+        <field name="groups" eval="[(4, ref('hr_app.group_hr_manager'))]"/>
+        <field name="domain_force">[(1,'=',1)]</field>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="1"/>
+        <field name="perm_create" eval="1"/>
+        <field name="perm_unlink" eval="1"/>
+    </record>
+</odoo>

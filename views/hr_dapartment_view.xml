@@ -1,0 +1,50 @@
+<odoo>
+    <record id="hr_manager_tree" model="ir.ui.view">
+        <field name="name">hr manager tree</field>
+        <field name="model">manager.department</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="section"/>
+                <field name="location"/>
+                <field name="email"/>
+                <field name="phone"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+    <record id="hr_manager_form" model="ir.ui.view">
+        <field name="name">hr manager form</field>
+        <field name="model">manager.department</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <header>
+                        <field name="state" widget="statusbar"/>
+                    </header>
+                    <group>
+                        <field name="name"/>
+                        <field name="code"/>
+                        <field name="section"/>
+                        <field name="location"/>
+                        <field name="email"/>
+                        <field name="phone"/>
+                        <field name="state"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="hr_manager_action" model="ir.actions.act_window">
+        <field name="name">hr manager action</field>
+        <field name="res_model">manager.department</field>
+    </record>
+
+    <menuitem
+            id="menu_item_manager"
+            name="الاداره"
+            parent="base_menu_root"
+            action="hr_manager_action"
+    />
+</odoo>
